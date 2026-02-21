@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Administration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Liste des Candidats Enregistrés</h1>
+
+<div id="listeCandidats"></div>
+
+<script>
+let candidats = JSON.parse(localStorage.getItem("candidats")) || [];
+
+let liste = document.getElementById("listeCandidats");
+
+if(candidats.length === 0){
+    liste.innerHTML = "<p>Aucun candidat enregistré.</p>";
+}else{
+    candidats.forEach(c => {
+        liste.innerHTML += `
+        <div style="background:white; padding:15px; margin:10px;">
+            <strong>ID:</strong> ${c.id}<br>
+            <strong>Nom:</strong> ${c.nom}<br>
+            <strong>Poste:</strong> ${c.poste}<br>
+            <strong>Téléphone:</strong> ${c.telephone}<br>
+            <strong>Email:</strong> ${c.email}<br>
+            <hr>
+        </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
